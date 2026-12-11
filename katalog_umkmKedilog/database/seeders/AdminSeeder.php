@@ -2,16 +2,30 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class AdminSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * Akun admin dan satu akun pelanggan contoh.
+     * Kata sandi di-hash otomatis oleh cast 'hashed' pada model User.
      */
     public function run(): void
     {
-        //
+        $akun = [
+            ['name' => 'Admin UMKM', 'email' => 'admin@katalogumkm.test', 'role' => 'admin'],
+            ['name' => 'Pelanggan Contoh', 'email' => 'pelanggan@katalogumkm.test', 'role' => 'pelanggan'],
+        ];
+
+        foreach ($akun as $data) {
+            // role sengaja tidak masuk $fillable, jadi diisi lewat forceFill
+            $user = User::firstOrNew(['email' => $data['email']]);
+            $user->forceFill([
+                'name' => $data['name'],
+                'password' => 'password',
+                'role' => $data['role'],
+            ])->save();
+        }
     }
 }

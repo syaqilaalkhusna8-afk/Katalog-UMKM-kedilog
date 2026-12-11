@@ -6,20 +6,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('products', function (Blueprint $table) {
             $table->id();
+            // restrict: kategori yang masih dipakai produk tidak bisa dihapus (A09)
+            $table->foreignId('category_id')->constrained()->restrictOnDelete();
+            $table->string('name');
+            $table->unsignedBigInteger('price');
+            $table->unsignedInteger('stock')->default(0);
+            $table->text('description')->nullable();
+            $table->string('photo')->nullable();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('products');
